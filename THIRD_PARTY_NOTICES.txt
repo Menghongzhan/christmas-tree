@@ -1,0 +1,6 @@
+Original project: wp/electronicminer; modifications: 罐头. See LICENSE.
+Three.js 0.160.0, Copyright 2010-2023 Three.js Authors, MIT. See licenses/Three-MIT.txt.
+MediaPipe Tasks Vision 0.10.3 and hand_landmarker model: Google LLC, Apache-2.0. See licenses/Apache-2.0.txt.
+https://github.com/google-ai-edge/mediapipe
+https://threejs.org/
+Original music attribution is preserved in the experience. No default audio recording is included. Users supply their own audio.
