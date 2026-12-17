@@ -226,8 +226,7 @@ window.localGestureModel=()=>bytes('model');
 window.localGestureFiles=async resolver=>{const type=await resolver.isSimdSupported()?'simd':'plain';if(!cache[type])cache[type]={wasmLoaderPath:URL.createObjectURL(new Blob([bytes(type+'JS')],{type:'text/javascript'})),wasmBinaryPath:URL.createObjectURL(new Blob([bytes(type+'WASM')],{type:'application/wasm'}))};return cache[type]};
 window.addEventListener('pagehide',()=>Object.values(cache).forEach(files=>Object.values(files).forEach(URL.revokeObjectURL)));
 })();</script>
-<style>#camera-diagnostics{position:fixed;left:12px;top:12px;z-index:210;max-width:min(420px,85vw);background:#07191dee;color:#f7e6bd;border:1px solid #bda06e;border-radius:10px;padding:10px;font:14px/1.6 system-ui;touch-action:auto}#camera-diagnostics summary{cursor:pointer}#camera-report{white-space:pre-wrap;max-height:45vh;overflow:auto}#camera-diagnostics button{padding:8px;margin:4px;cursor:pointer}.controls-wrapper{display:flex!important}</style>
-<details id="camera-diagnostics"><summary>摄像头诊断</summary><p id="camera-report" role="status"></p><button id="camera-refresh" type="button">重新检查</button><button id="camera-stop" type="button">关闭摄像头</button></details>
+<style>.controls-wrapper{display:flex!important}</style>
 <script>
 window.cameraCheck=function(){
  const policy=document.permissionsPolicy||document.featurePolicy;
@@ -240,10 +239,8 @@ window.cameraCheck=function(){
 
  return {ok:!reason,reason,text:'安全上下文：'+(isSecureContext?'是':'否')+'\n页面协议：'+protocol+'\n摄像头接口：'+(navigator.mediaDevices?.getUserMedia?'可用':'不可用')+'\n权限策略：'+(allowed===null?'浏览器无法查询（不代表允许）':allowed?'允许':'禁止')+'\n'+(reason||'环境检查通过；仍需你点击摄像头按钮并授权。HTTPS 本身不保证授权成功。')};
 };
-window.cameraReport=function(message,open=false){document.getElementById('camera-report').textContent=window.cameraCheck().text+(message?'\n'+message:'');if(open)document.getElementById('camera-diagnostics').open=true};
+window.cameraReport=function(message){const button=document.getElementById('cam-btn');if(button&&message){button.title=message;button.setAttribute('aria-label',message)}};
 window.cameraError=function(e){return ({NotAllowedError:'摄像头授权被拒绝或被系统/站点策略拦截。请在地址栏站点权限和系统设置中允许摄像头，再重试。',NotFoundError:'没有找到摄像头，请检查设备连接。',NotReadableError:'摄像头可能被其他应用占用，或系统禁止访问。请关闭其他相机应用后重试。',OverconstrainedError:'摄像头无法满足请求的规格，请换设备重试。',SecurityError:'浏览器安全策略禁止摄像头，请用可信 HTTPS 链接打开。',AbortError:'摄像头启动被中断，请重试。'})[e.name]||e.message||'摄像头或手势模型加载失败，请检查网络后重试。'};
-document.getElementById('camera-refresh').onclick=()=>cameraReport();
-document.getElementById('camera-stop').onclick=()=>{window.stopChristmasCamera?.();cameraReport('摄像头已关闭。')};
 cameraReport();
 </script>
 
